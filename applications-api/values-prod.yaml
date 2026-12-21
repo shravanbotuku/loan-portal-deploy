@@ -1,0 +1,30 @@
+# Values for the gitops golden-path chart (charts/app) in the prod environment (template: copy the dev values and adjust).
+# The platform sets app, application, team, exposure, edge and domain itself; this file
+# only holds what belongs to the service. No ingress: `web` reaches this service through
+# the ClusterIP Service applications-api.loan-portal.svc.cluster.local on port 80.
+image:
+  # Placeholder registry until phase 2 creates the ECR repository loan-portal/applications-api.
+  repository: registry.example.com/loan-portal/applications-api
+  # Phase 2: CI writes the digest of each release here. Until then the chart takes the tag.
+  digest: ""
+  tag: "0.1.0"
+
+port: 8080
+
+replicas:
+  min: 2
+  max: 6
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+env:
+  # loan-review/api, the only other app this service may call (network policy allows it).
+  - name: LOAN_REVIEW_URL
+    value: http://api.loan-review.svc.cluster.local
+  - name: LOAN_REVIEW_TIMEOUT_MS
+    value: "3000"

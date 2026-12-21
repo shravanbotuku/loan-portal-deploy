@@ -1,0 +1,30 @@
+# Values for the gitops golden-path chart (charts/app) in the prod environment (template: not deployed yet).
+# The platform sets app, application, team, exposure, edge and domain from the tenant file;
+# they are not set here.
+image:
+  # Placeholder: the registry host comes from the infra repo once the ECR repositories exist
+  # (phase 2). Until then the chart does not render, which is visible on purpose.
+  repository: "<registry-host>/loan-portal/web"
+  # CI writes the digest of the built image here on release (phase 2).
+  digest: ""
+
+port: 8080
+
+env:
+  - name: APPLICATIONS_API_URL
+    value: http://applications-api.loan-portal.svc.cluster.local
+  - name: STATUS_API_URL
+    value: http://status-api.loan-portal.svc.cluster.local
+  - name: REQUEST_TIMEOUT_MS
+    value: "2000"
+
+# Starting values, not measurements.
+replicas:
+  min: 2
+  max: 6
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
