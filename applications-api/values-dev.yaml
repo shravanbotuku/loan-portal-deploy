@@ -3,8 +3,9 @@
 # only holds what belongs to the service. No ingress: `web` reaches this service through
 # the ClusterIP Service applications-api.loan-portal.svc.cluster.local on port 80.
 image:
-  # Placeholder registry until phase 2 creates the ECR repository loan-portal-applications-api.
-  repository: registry.example.com/loan-portal-applications-api
+  # Image name only (the ECR repository has the same name). The platform adds the registry address
+  # at deploy time, so no registry host or account ID is written in Git.
+  repository: loan-portal-applications-api
   # Phase 2: CI writes the digest of each release here. Until then the chart takes the tag.
   digest: ""
   tag: "0.1.0"
