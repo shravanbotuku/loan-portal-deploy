@@ -2,7 +2,7 @@
 # exposure, edge and domain itself. This service has no ingress (edge stays false).
 image:
   # Phase 2: the ECR registry host is filled in once the ECR repositories exist.
-  repository: REPLACE_WITH_ECR_REGISTRY/loan-portal/status-api
+  repository: REPLACE_WITH_ECR_REGISTRY/loan-portal-status-api
   digest: "" # CI writes the image digest here on release (phase 2)
 
 port: 8080
