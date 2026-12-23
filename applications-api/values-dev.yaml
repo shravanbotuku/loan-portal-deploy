@@ -6,9 +6,8 @@ image:
   # Image name only (the ECR repository has the same name). The platform adds the registry address
   # at deploy time, so no registry host or account ID is written in Git.
   repository: loan-portal-applications-api
-  # The digest is set by hand in a reviewed pull request when an image is released. Until then the chart takes the tag.
-  digest: ""
-  tag: "0.1.0"
+  # The digest is set by hand in a reviewed pull request when an image is released.
+  digest: "sha256:d845fb6368dc40e52387da18852e716ed5d1a8ae86cd6087bace03f46796ace2"
 
 port: 8080
 
