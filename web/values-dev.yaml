@@ -6,7 +6,7 @@ image:
   # at deploy time, so no registry host or account ID is written in Git.
   repository: loan-portal-web
   # The digest is set by hand in a reviewed pull request; empty until an image is released.
-  digest: ""
+  digest: "sha256:73c6ad036616bd14f2a852440c1226a8c61055e49a3a22dd3a0b57be52d738dd"
 
 port: 8080
 
